@@ -1,0 +1,9 @@
+[package]
+name = "lwrap-cli"
+version = "0.1.0"
+edition = "2021"
+authors = ["Lukas Meijer"]
+description = "Fixed width text wrapper that keeps words intact"
+license = "MIT"
+
+[dependencies]
