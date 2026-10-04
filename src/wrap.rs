@@ -88,3 +88,43 @@ fn split_word(word: &str, width: usize, cache: &mut BreakCache) -> Vec<String> {
     }
     pieces
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn opts(width: usize) -> WrapOptions {
+        WrapOptions { width, break_long_words: true }
+    }
+
+    #[test]
+    fn keeps_words_intact() {
+        let report = wrap_text("the quick brown fox jumps", &opts(12));
+        assert_eq!(report.text, "the quick\nbrown fox\njumps\n");
+    }
+
+    #[test]
+    fn breaks_words_wider_than_line() {
+        let report = wrap_text("abcdefghij", &opts(4));
+        assert_eq!(report.text, "abcd\nefgh\nij\n");
+    }
+
+    #[test]
+    fn keeps_blank_lines() {
+        let report = wrap_text("one\n\ntwo", &opts(20));
+        assert_eq!(report.text, "one\n\ntwo\n");
+        assert_eq!(report.lines, 3);
+    }
+
+    #[test]
+    fn honours_no_break_flag() {
+        let report = wrap_text("aa bbbbbbbb cc", &WrapOptions { width: 4, break_long_words: false });
+        assert_eq!(report.text, "aa\nbbbbbbbb\ncc\n");
+    }
+
+    #[test]
+    fn index_records_longest_word() {
+        let report = wrap_text("tiny extraordinarily", &opts(40));
+        assert_eq!(report.index.longest(), 15);
+    }
+}

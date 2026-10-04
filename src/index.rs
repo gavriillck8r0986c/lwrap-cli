@@ -72,3 +72,36 @@ impl BreakCache {
         self.chunks.len()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn counts_word_lengths() {
+        let mut index = WordIndex::new();
+        index.observe("ab");
+        index.observe("cd");
+        index.observe("wrap");
+        assert_eq!(index.count_for(2), 2);
+        assert_eq!(index.count_for(4), 1);
+        assert_eq!(index.total(), 3);
+        assert_eq!(index.longest(), 4);
+    }
+
+    #[test]
+    fn histogram_is_sorted() {
+        let mut index = WordIndex::new();
+        index.observe("abcd");
+        index.observe("a");
+        assert_eq!(index.histogram(), vec![(1, 1), (4, 1)]);
+    }
+
+    #[test]
+    fn cache_reuses_cut_points() {
+        let mut cache = BreakCache::new();
+        assert_eq!(cache.offsets(10, 4).to_vec(), vec![4, 8, 10]);
+        assert_eq!(cache.offsets(10, 4).to_vec(), vec![4, 8, 10]);
+        assert_eq!(cache.len(), 1);
+    }
+}
