@@ -104,4 +104,11 @@ mod tests {
         assert_eq!(cache.offsets(10, 4).to_vec(), vec![4, 8, 10]);
         assert_eq!(cache.len(), 1);
     }
+
+    #[test]
+    fn cache_handles_short_words() {
+        let mut cache = BreakCache::new();
+        assert_eq!(cache.offsets(2, 8).to_vec(), vec![2]);
+        assert_eq!(cache.len(), 1);
+    }
 }
